@@ -16,3 +16,114 @@
   font-size: 14px;
   color: #64748b;
 }
+
+/* ---- toolbar ---- */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.toolbar__group {
+  display: flex;
+  gap: 6px;
+}
+
+.toolbar button {
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 13px;
+  color: #1f2937;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.toolbar button:hover:not(:disabled) {
+  background: #eef2f7;
+}
+
+.toolbar button:disabled {
+  color: #94a3b8;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.tool-button.is-active {
+  color: #ffffff;
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+.tool-button.is-active:hover {
+  background: #1d4ed8;
+}
+
+.toolbar__toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #475569;
+  cursor: pointer;
+}
+
+.toolbar__count {
+  margin-left: auto;
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* ---- canvas ---- */
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 560px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  /* Stops the browser selecting text while dragging across the canvas. */
+  user-select: none;
+}
+
+.canvas--draw {
+  cursor: crosshair;
+}
+
+.canvas--select {
+  cursor: default;
+}
+
+/* In Select mode, hovering a shape shows it can be picked up. */
+.canvas--select .shape-hit {
+  cursor: move;
+}
+
+.dimension-label {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 12px;
+}
+
+/* ---- footer ---- */
+
+.app__footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.app__message {
+  color: #b45309;
+}
