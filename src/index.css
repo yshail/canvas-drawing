@@ -2,8 +2,17 @@
   box-sizing: border-box;
 }
 
+/* The app fills the window, so every ancestor of it needs a real height. */
+html,
+body,
+#root {
+  height: 100%;
+}
+
 body {
   margin: 0;
+  /* The canvas fills the viewport, so the page itself never scrolls. */
+  overflow: hidden;
   background: #f1f5f9;
   color: #0f172a;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;

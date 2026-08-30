@@ -15,6 +15,7 @@ import { useState, useRef, useEffect } from 'react'
 import Toolbar from './components/Toolbar'
 import Canvas from './components/Canvas'
 import { buildShape, isTooSmall, moveShape, newId } from './utils/geometry'
+import { exportShapesToJSON, importShapesFromJSON } from './utils/fileIO'
 import './App.css'
 
 export default function App() {
@@ -24,6 +25,8 @@ export default function App() {
   const [draft, setDraft] = useState(null)        // the shape being drawn right now
   const [selectedId, setSelectedId] = useState(null)
   const [cursor, setCursor] = useState(null)      // where to put the live label
+  const [showLabels, setShowLabels] = useState(true)
+  const [message, setMessage] = useState('')
 
   // ---- refs --------------------------------------------------------------
   // Refs hold values that change during a drag but shouldn't themselves
@@ -127,11 +130,25 @@ export default function App() {
     setTool(nextTool)
     // Leaving Select mode drops the highlight, so it isn't left stranded.
     if (nextTool !== 'select') setSelectedId(null)
+    setMessage('')
+  }
+
+  function handleImport(file) {
+    importShapesFromJSON(file, (imported, error) => {
+      if (!imported) {
+        setMessage(error)
+        return
+      }
+      setShapes(imported)
+      setSelectedId(null)
+      setMessage(error || `Loaded ${imported.length} shape(s).`)
+    })
   }
 
   function handleClear() {
     setShapes([])
     setSelectedId(null)
+    setMessage('')
   }
 
   // ---- keyboard ----------------------------------------------------------
@@ -170,8 +187,12 @@ export default function App() {
         onToolChange={handleToolChange}
         onDelete={deleteSelected}
         canDelete={selectedShape !== null}
+        onExport={() => exportShapesToJSON(shapes)}
+        onImport={handleImport}
         onClear={handleClear}
         shapeCount={shapes.length}
+        showLabels={showLabels}
+        onToggleLabels={() => setShowLabels((value) => !value)}
       />
 
       <Canvas
@@ -181,6 +202,7 @@ export default function App() {
         selectedId={selectedId}
         cursor={cursor}
         tool={tool}
+        showLabels={showLabels}
         onMouseDown={handleMouseDown}
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
@@ -188,6 +210,7 @@ export default function App() {
       />
 
       <footer className="app__footer">
+        {message && <span className="app__message">{message}</span>}
         <span>
           Circles are drawn from the centre outwards. Units are canvas pixels.
         </span>
