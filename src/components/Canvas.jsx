@@ -3,6 +3,9 @@
  *
  * Because every shape is just an SVG element, React re-renders the picture
  * for us whenever state changes. There is no manual repaint step.
+ *
+ * This component receives the mouse handlers from App rather than owning
+ * any state, so the drawing rules all live in one place.
  */
 
 import ShapeView from './ShapeView'
@@ -13,15 +16,20 @@ export default function Canvas({
   svgRef,
   shapes,
   draft,
+  selectedId,
   cursor,
+  tool,
   onMouseDown,
   onMouseMove,
   onMouseUp,
+  onShapeMouseDown,
 }) {
+  const isSelectMode = tool === 'select'
+
   return (
     <svg
       ref={svgRef}
-      className="canvas canvas--draw"
+      className={`canvas ${isSelectMode ? 'canvas--select' : 'canvas--draw'}`}
       onMouseDown={onMouseDown}
       onMouseMove={onMouseMove}
       onMouseUp={onMouseUp}
@@ -37,9 +45,16 @@ export default function Canvas({
 
       <rect width="100%" height="100%" fill="url(#grid)" />
 
-      <g pointerEvents="none">
+      {/* Finished shapes. In a drawing mode they ignore the mouse, so a new
+          stroke that starts on top of an old shape still draws normally. */}
+      <g pointerEvents={isSelectMode ? 'auto' : 'none'}>
         {shapes.map((shape) => (
-          <ShapeView key={shape.id} shape={shape} />
+          <ShapeView
+            key={shape.id}
+            shape={shape}
+            selected={shape.id === selectedId}
+            onMouseDown={(event) => onShapeMouseDown(event, shape)}
+          />
         ))}
       </g>
 
